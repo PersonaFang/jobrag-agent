@@ -17,7 +17,7 @@ from langchain.schema import Document
 from langchain.retrievers import EnsembleRetriever        # 混合检索器：合并多个检索器
 from langchain_community.retrievers import BM25Retriever  # BM25 关键词检索器
 from langchain.retrievers.multi_query import MultiQueryRetriever  # 多角度检索器
-from langchain_openai import ChatOpenAI
+from langchain_community.chat_models import ChatTongyi
 
 
 def create_basic_retriever(vectorstore, k: int = 4):
@@ -57,7 +57,7 @@ def create_multi_query_retriever(vectorstore, llm=None, k: int = 3):
 
     参数:
         vectorstore: 向量库实例
-        llm: LLM 实例，用于改写问题（默认 gpt-4o-mini）
+        llm: LLM 实例，用于改写问题（默认 qwen-plus）
         k (int): 每个扩写问题检索的文档数，默认 3
 
     返回:
@@ -67,8 +67,8 @@ def create_multi_query_retriever(vectorstore, llm=None, k: int = 3):
         会消耗额外 LLM Token（用于问题改写），成本略高于基础检索
     """
     if llm is None:
-        llm = ChatOpenAI(
-            model="gpt-4o-mini",
+        llm = ChatTongyi(
+            model="qwen-plus",
             temperature=0  # 确定性输出，避免问题改写随机化
         )
 

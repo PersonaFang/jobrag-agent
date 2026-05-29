@@ -39,9 +39,9 @@ def _setup_env():
     """从 Streamlit Secrets 或本地环境变量读取 API Key，写入 os.environ。"""
     try:
         # 优先从 Streamlit Cloud Secrets 读取（云端部署）
-        api_key = st.secrets.get("OPENAI_API_KEY", "")
+        api_key = st.secrets.get("DASHSCOPE_API_KEY", "")
         if api_key:
-            os.environ["OPENAI_API_KEY"] = api_key
+            os.environ["DASHSCOPE_API_KEY"] = api_key
     except Exception:
         pass  # 非 Streamlit Secrets 环境，忽略
 
@@ -553,8 +553,8 @@ def main():
         with st.expander("ℹ️ 系统信息"):
             st.markdown("""
 **技术栈：**
-- 🧠 LLM：GPT-4o-mini
-- 📐 Embedding：text-embedding-3-small
+- 🧠 LLM：通义千问 qwen-plus
+- 📐 Embedding：text-embedding-v2
 - 🗄️ 向量库：FAISS
 - 🔍 检索：混合检索（向量 + BM25）
 - 🤖 Agent：LangGraph ReAct

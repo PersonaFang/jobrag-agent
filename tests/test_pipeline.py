@@ -12,7 +12,7 @@
     5. test_full_pipeline()    - 端到端完整流程
 
 运行方式：
-    # 确保已配置 .env 文件中的 OPENAI_API_KEY
+    # 确保已配置 .env 文件中的 DASHSCOPE_API_KEY
     python tests/test_pipeline.py
 """
 import os
@@ -289,10 +289,11 @@ def test_full_pipeline():
     print("=" * 60)
 
     # 检查 API Key
-    api_key = os.getenv("OPENAI_API_KEY", "")
+    api_key = os.getenv("DASHSCOPE_API_KEY", "")
     if not api_key or api_key.startswith("sk-your"):
-        print("\n❌ 未配置有效的 OPENAI_API_KEY！")
-        print("   请在 .env 文件中设置：OPENAI_API_KEY=sk-xxxx")
+        print("\n❌ 未配置有效的 DASHSCOPE_API_KEY！")
+        print("   请在 .env 文件中设置：DASHSCOPE_API_KEY=sk-xxxx")
+        print("   获取地址：https://dashscope.console.aliyun.com/apiKey")
         print("   然后重新运行：python tests/test_pipeline.py")
         sys.exit(1)
 

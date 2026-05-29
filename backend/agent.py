@@ -23,7 +23,7 @@ import os
 from typing import Optional
 
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_community.chat_models import ChatTongyi
 from langchain.tools.retriever import create_retriever_tool
 from langgraph.prebuilt import create_react_agent
 from langgraph.checkpoint.memory import MemorySaver
@@ -131,7 +131,7 @@ def create_agent(jd_retriever, resume_retriever):
 
     🌰 整体类比：
         这个 Agent 就像一个「智能HR分析师」：
-        - 大脑：gpt-4o-mini LLM（负责推理和判断）
+        - 大脑：qwen-plus LLM（负责推理和判断）
         - 双手：JD检索工具 + 简历检索工具
         - 记忆：MemorySaver（多轮对话不丢上下文）
         - 工作手册：SYSTEM_PROMPT（规定分析流程和输出格式）
@@ -149,10 +149,14 @@ def create_agent(jd_retriever, resume_retriever):
         更稳定，且代码量少，面试中更易解释清楚。
     """
     # 1. 初始化 LLM（Agent的「大脑」）
-    llm = ChatOpenAI(
-        model="gpt-4o-mini",   # 平衡性价比：速度快、成本低、能力足够
-        temperature=0,          # 0=确定性输出，不要「创意」，要准确分析
-        streaming=True          # 开启流式输出，前端实时显示分析过程
+    # 通义千问模型选择：
+    #   qwen-turbo  - 速度最快，成本最低，适合简单分析
+    #   qwen-plus   - 平衡性价比，推理能力强，推荐 ✅
+    #   qwen-max    - 效果最好，成本最高，适合高质量要求场景
+    llm = ChatTongyi(
+        model="qwen-plus",   # 平衡性价比：推理能力强、速度快
+        temperature=0,        # 0=确定性输出，不要「创意」，要准确分析
+        streaming=True        # 开启流式输出，前端实时显示分析过程
     )
 
     # 2. 准备工具列表（Agent的「双手」）
@@ -177,7 +181,7 @@ def create_agent(jd_retriever, resume_retriever):
 
     print("✅ LangGraph ReAct Agent 创建完成")
     print(f"   工具数量：{len(tools)} 个（search_job_description, search_resume）")
-    print(f"   使用模型：gpt-4o-mini（temperature=0）")
+    print(f"   使用模型：qwen-plus（temperature=0）")
     print(f"   记忆模式：MemorySaver（多轮对话）")
 
     return agent

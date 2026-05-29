@@ -15,11 +15,11 @@ import os
 from typing import List, Optional
 
 from langchain_community.vectorstores import FAISS, Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_community.embeddings import DashScopeEmbeddings
 from langchain.schema import Document
 
 
-def get_embeddings(model: str = "text-embedding-3-small") -> OpenAIEmbeddings:
+def get_embeddings(model: str = "text-embedding-v2") -> DashScopeEmbeddings:
     """
     获取 Embedding 模型（将文字转为向量的工具）。
 
@@ -29,22 +29,23 @@ def get_embeddings(model: str = "text-embedding-3-small") -> OpenAIEmbeddings:
          两组数字很接近 → AI知道这两个词意思相近！
 
     参数:
-        model (str): Embedding 模型名称，默认 text-embedding-3-small
-                     该模型性价比高，1536维向量，适合中英文混合内容
+        model (str): DashScope Embedding 模型名称
+                     text-embedding-v2：1536维，性价比高，中英文均优（推荐）
+                     text-embedding-v3：最新版，效果更好但价格略高
 
     返回:
-        OpenAIEmbeddings: LangChain 封装的 Embedding 实例
+        DashScopeEmbeddings: LangChain 封装的通义千问 Embedding 实例
 
     补充决策：
-        选用 text-embedding-3-small 而非 text-embedding-3-large，
-        前者成本低10倍，对简历/JD这类结构化文本已足够精准。
+        选用 text-embedding-v2，阿里云官方中文优化模型，
+        对简历/JD这类中文结构化文本效果优于 OpenAI 小模型。
     """
     # 读取 API Key（兼容本地 .env 和 Streamlit Cloud Secrets）
-    api_key = _get_openai_api_key()
+    api_key = _get_dashscope_api_key()
 
-    return OpenAIEmbeddings(
+    return DashScopeEmbeddings(
         model=model,
-        openai_api_key=api_key,
+        dashscope_api_key=api_key,
     )
 
 
@@ -185,9 +186,9 @@ def load_vectorstore(
         raise RuntimeError(f"加载向量库失败：{str(e)}") from e
 
 
-def _get_openai_api_key() -> str:
+def _get_dashscope_api_key() -> str:
     """
-    内部工具函数：获取 OpenAI API Key。
+    内部工具函数：获取 DashScope（通义千问）API Key。
     兼容两种来源：
       1. Streamlit Cloud Secrets（云端部署）
       2. 本地 .env 文件（本地开发）
@@ -199,19 +200,20 @@ def _get_openai_api_key() -> str:
     # 尝试从 Streamlit Secrets 获取（云端部署环境）
     try:
         import streamlit as st
-        api_key = st.secrets.get("OPENAI_API_KEY", "")
+        api_key = st.secrets.get("DASHSCOPE_API_KEY", "")
     except Exception:
         pass  # 非 Streamlit 环境，忽略错误
 
     # 回退到环境变量（本地 .env 或系统变量）
     if not api_key:
-        api_key = os.getenv("OPENAI_API_KEY", "")
+        api_key = os.getenv("DASHSCOPE_API_KEY", "")
 
     if not api_key:
         raise EnvironmentError(
-            "未找到 OPENAI_API_KEY！\n"
-            "本地开发：请在 .env 文件中设置 OPENAI_API_KEY=sk-xxx\n"
-            "云端部署：请在 Streamlit Cloud Secrets 中设置"
+            "未找到 DASHSCOPE_API_KEY！\n"
+            "本地开发：请在 .env 文件中设置 DASHSCOPE_API_KEY=sk-xxx\n"
+            "云端部署：请在 Streamlit Cloud Secrets 中设置\n"
+            "获取地址：https://dashscope.console.aliyun.com"
         )
 
     return api_key
