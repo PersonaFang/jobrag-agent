@@ -1,0 +1,69 @@
+# ============================================================
+# JobRAG Agent .gitignore
+# ============================================================
+
+# ========== 密钥（绝对不能上传！）==========
+.env
+*.env
+.env.local
+.env.production
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ========== 虚拟环境 ==========
+venv/
+.venv/
+env/
+ENV/
+
+# ========== 上传文件（用户临时文件）==========
+uploads/
+!uploads/.gitkeep
+
+# ========== 向量数据库（可本地不上传，体积大）==========
+vectordb/
+!vectordb/.gitkeep
+
+# ========== 会话数据 ==========
+sessions/
+!sessions/.gitkeep
+
+# ========== 测试生成的临时数据库 ==========
+test_vectordb/
+
+# ========== Streamlit ==========
+.streamlit/secrets.toml
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ========== 系统文件 ==========
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ========== 日志 ==========
+*.log
+logs/
+
+# ========== Jupyter ==========
+.ipynb_checkpoints/
+*.ipynb
