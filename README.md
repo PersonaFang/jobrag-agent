@@ -40,7 +40,7 @@ Streamlit 前端展示 + Markdown 报告导出
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/your-username/jobrag-agent.git
+git clone https://github.com/PersonaFang/jobrag-agent.git
 cd jobrag-agent
 ```
 
